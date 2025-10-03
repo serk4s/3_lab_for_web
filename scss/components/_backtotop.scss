@@ -1,0 +1,27 @@
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: $color-bg-alt;
+  color: $color-text;
+  border: 1px solid $color-border;
+  cursor: pointer;
+  display: none; // изначально скрыта
+  z-index: 999;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  @include flex-center;
+
+  &:hover {
+    background-color: $color-hover;
+    color: $color-muted;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}

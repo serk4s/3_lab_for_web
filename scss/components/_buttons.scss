@@ -1,0 +1,21 @@
+.contact-btn {
+  background-color: $color-bg-alt;
+  color: $color-text;
+  border: 1px solid $color-border;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: $font-stack;
+  transition: background-color 0.2s linear, color 0.2s linear;
+
+  &:hover {
+    background-color: $color-hover;
+    color: $color-muted;
+  }
+}
+
+.send-btn {
+  @extend .contact-btn;
+  padding: 10px;
+  border-radius: 4px;
+}

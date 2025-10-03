@@ -1,0 +1,117 @@
+section {
+  padding: 60px 0;
+  border-bottom: 1px solid $color-border;
+
+  &.about {
+    background-color: $color-bg;
+
+    .about__text {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+
+      p {
+        margin-bottom: 1rem;
+        color: $color-muted;
+      }
+    }
+  }
+
+  &.skills {
+    background-color: $color-bg-alt;
+
+    .skills__list {
+      @extend .grid;
+      @extend .grid--3col;
+
+      .skill {
+        background: $color-bg;
+        border: 1px solid $color-border;
+        padding: $space-m;
+        border-radius: 6px;
+        text-align: center;
+        transition: background 0.2s;
+
+        &:hover {
+          background: $color-hover;
+        }
+
+        h3 {
+          margin-bottom: $space-s;
+          color: $color-text;
+        }
+
+        .skill__level {
+          height: 8px;
+          background: $color-border;
+          border-radius: 4px;
+          overflow: hidden;
+
+          span {
+            display: block;
+            height: 100%;
+            background: $color-muted;
+            transition: width 0.4s ease;
+          }
+        }
+      }
+    }
+  }
+
+  &.portfolio {
+    background-color: $color-bg;
+
+    .portfolio__grid {
+      @extend .grid;
+      @extend .grid--3col;
+
+      .portfolio__item {
+        border: 1px solid $color-border;
+        border-radius: 6px;
+        overflow: hidden;
+        background: $color-bg-alt;
+        transition: transform 0.2s ease;
+
+        &:hover {
+          transform: translateY(-5px);
+        }
+
+        img {
+          width: 100%;
+          height: auto;
+          display: block;
+        }
+
+        .portfolio__caption {
+          padding: $space-m;
+          text-align: center;
+          color: $color-text;
+          font-size: 0.95rem;
+        }
+      }
+    }
+  }
+
+  &.contacts {
+    background-color: $color-bg-alt;
+    text-align: center;
+
+    .contacts__list {
+      list-style: none;
+      margin-top: $space-m;
+
+      li {
+        margin-bottom: $space-s;
+
+        a {
+          color: $color-muted;
+          font-size: 0.95rem;
+
+          &:hover {
+            color: $color-text;
+          }
+        }
+      }
+    }
+  }
+}

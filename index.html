@@ -1,124 +1,444 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой сайт-визитка</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <!-- jQuery CDN -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Портфолио — SCSS</title>
+
+  <!-- Шрифты -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Скомпилированный CSS (dist) -->
+  <link rel="stylesheet" href="dist/css/styles.css">
+
+  <style>
+    /* Небольшой inline-стайл на случай, если dist/css/styles.css ещё не скомпилирован,
+       чтобы страница выглядела приемлемо минимумом стилей. Можно убрать после сборки. */
+    :root { --visually-hidden: -9999px; }
+    body { font-family: Roboto, sans-serif; margin:0; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .header { display:flex; justify-content:space-between; align-items:center; padding:1rem; position:sticky; top:0; z-index:20; background:var(--header-bg, #fff); box-shadow:0 1px 4px rgba(0,0,0,0.05) }
+    .header__brand { font-weight:700; }
+    .header__nav { display:flex; gap:1rem; align-items:center; }
+    .header__nav-toggle { display:none; }
+    @media (max-width:767px) { .header__nav { display:none; position:absolute; right:1rem; top:64px; background:var(--header-bg, #fff); padding:0.5rem 1rem; border-radius:6px; box-shadow:0 6px 20px rgba(0,0,0,0.08) } .header__nav-toggle { display:inline-block } }
+    .button { padding:.5rem 1rem; border:1px solid #222; background:transparent; cursor:pointer; border-radius:6px }
+    .button--primary { background:#222; color:#fff; border-color:#222 }
+    main { padding:2rem; max-width:1100px; margin:0 auto }
+    section { padding:4rem 0; }
+    .portfolio__carousel { position:relative; overflow:hidden; max-width:900px; margin:0 auto }
+    .portfolio__track { display:flex; transition:transform .5s ease }
+    .portfolio__item { min-width:100%; box-sizing:border-box; padding:1rem; text-align:center }
+    .portfolio__nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.6); color:#fff; border:none; width:40px; height:40px; border-radius:6px; cursor:pointer }
+    .portfolio__nav--prev { left:8px } .portfolio__nav--next { right:8px }
+    .portfolio__dots { display:flex; gap:.5rem; justify-content:center; margin-top:.75rem }
+    .portfolio__dot { width:10px; height:10px; border-radius:50%; background:#ccc; cursor:pointer }
+    .portfolio__dot.active { background:#333 }
+    .modal { display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:1001; background:#fff; padding:1.25rem; border-radius:8px; width:min(420px, 94%); box-shadow:0 8px 30px rgba(0,0,0,0.2) }
+    .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000 }
+    .modal__close { position:absolute; right:.5rem; top:.25rem; background:transparent; border:none; font-size:20px; cursor:pointer }
+    .back-to-top { position:fixed; right:16px; bottom:16px; display:none; width:44px; height:44px; border-radius:50%; background:#222; color:#fff; border:none; cursor:pointer; z-index:1200 }
+    /* simple active nav style */
+    .header__nav a.active { font-weight:700; text-decoration:underline; }
+  </style>
 </head>
-<body>
+<body class="light-theme">
 
 <!-- HEADER -->
-<header>
-    <div class="container">
-    <h1>Сергиенко Александр</h1>
-    <button class="menu-toggle">☰</button>
-    <nav>
-        <ul>
-            <li><a href="#about">О себе</a></li>
-            <li><a href="#skills">Навыки</a></li>
-            <li><a href="#portfolio">Портфолио</a></li>
-            <li><a href="#contacts">Контакты</a></li>
-        </ul>
-    </nav>
+<header class="header" role="banner">
+  <div class="header__brand">Имя Фамилия</div>
+
+  <button class="header__nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰</button>
+
+  <nav id="primaryNav" class="header__nav" role="navigation" aria-label="Основная навигация">
+    <a class="header__nav-link" href="#about">О себе</a>
+    <a class="header__nav-link" href="#skills">Навыки</a>
+    <a class="header__nav-link" href="#portfolio">Портфолио</a>
+    <a class="header__nav-link" href="#contacts">Контакты</a>
+    <button id="themeToggle" class="button" aria-pressed="false" title="Переключить тему">Тема</button>
+  </nav>
 </header>
 
-<!-- ABOUT -->
-<section id="about" class="section">
-    <div class="container">
-        <h2>О СЕБЕ</h2>
-        <p>
-            Front-End разработчик, ориентированный на создание функциональных пользовательских интерфейсов. Глубоко убежден, что дизайн должен быть не просто красивым, но и идеологически выдержанным, что привело меня к изучению концепций в вебе.
-        </p>
-        <p>
-            В работе ценю четкость, минимализм и внимание к типографике. Основной фокус на пользовательских ощущениях и обеспечении максимальной доступности и производительности.
-        </p>
+<main role="main">
+  <!-- HERO / ABOUT -->
+  <section id="about" class="about">
+    <h1>Привет — я Фамилия</h1>
+    <p>Фронтенд-разработчик, люблю аккуратную верстку и поддерживаемый код. Этот проект — пример перехода на SCSS и модульной структуры.</p>
+  </section>
 
-        <h3>ЦЕЛИ</h3>
-        <ul>
-            <li>Углубленное изучение Web-разработки.</li>
-            <li>Освоение бэкэнд-разработки для создания full-stack продуктов.</li>
-            <li>Изучение Web-дизайна.</li>
-        </ul>
+  <!-- SKILLS -->
+  <section id="skills" class="skills">
+    <h2>Навыки</h2>
+    <div class="skills__list" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem;">
+      <div class="skill-card"><strong>HTML/CSS</strong><div>Advanced</div></div>
+      <div class="skill-card"><strong>SCSS</strong><div>Advanced</div></div>
+      <div class="skill-card"><strong>JavaScript</strong><div>Intermediate</div></div>
+      <div class="skill-card"><strong>jQuery</strong><div>Basic</div></div>
     </div>
-</section>
+  </section>
 
-<!-- SKILLS -->
-<section id="skills" class="section">
-    <div class="container">
-        <h2>НАВЫКИ</h2>
-        <div class="skills-list">
-            <div>HTML5: УРОВЕНЬ 2/5</div>
-            <div>CSS3: УРОВЕНЬ 3/5 (FLEXBOX, GRID)</div>
-            <div>GIT/GITHUB: УРОВЕНЬ 3/5</div>
-            <div>JAVASCRIPT: УРОВЕНЬ 2/5 (АКТИВНО ИЗУЧАЮ)</div>
-            <div>АДАПТИВНАЯ ВЕРСТКА</div>
-            <div>КРОССБРАУЗЕРНОСТЬ</div>
-        </div>
-    </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio" class="section">
-    <div class="container">
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="portfolio">
     <h2>Портфолио</h2>
-    <div class="portfolio-carousel">
-        <button class="carousel-btn prev">‹</button>
-        <div class="portfolio-wrapper"></div>
-        <button class="carousel-btn next">›</button>
+
+    <div class="portfolio__carousel" aria-roledescription="carousel">
+      <button class="portfolio__nav portfolio__nav--prev" id="portfolioPrev" aria-label="Предыдущий">‹</button>
+
+      <div class="portfolio__track" id="portfolioTrack" role="list">
+        <!-- fallback items: если data/portfolio.json нет, используются эти -->
+        <article class="portfolio__item" role="listitem">
+          <img src="images/lab1.png" alt="ЛР1 — визитка" style="max-width:100%;height:auto;border-radius:6px">
+          <h3>Лабораторная 1 — Визитка</h3>
+          <p>Адаптивная одностраничная верстка на HTML/CSS.</p>
+          <p><a href="#" target="_blank">Ссылка</a></p>
+        </article>
+
+        <article class="portfolio__item" role="listitem">
+          <img src="images/todo.png" alt="ToDo app" style="max-width:100%;height:auto;border-radius:6px">
+          <h3>Мини-приложение ToDo</h3>
+          <p>JS + локальное хранилище.</p>
+          <p><a href="#" target="_blank">Ссылка</a></p>
+        </article>
+
+        <article class="portfolio__item" role="listitem">
+          <img src="images/anim.png" alt="Анимации" style="max-width:100%;height:auto;border-radius:6px">
+          <h3>Проект с анимациями</h3>
+          <p>Примеры CSS-анимаций и переходов.</p>
+          <p><a href="#" target="_blank">Ссылка</a></p>
+        </article>
+      </div>
+
+      <button class="portfolio__nav portfolio__nav--next" id="portfolioNext" aria-label="Следующий">›</button>
     </div>
-</section>
 
-<!-- CONTACTS -->
-<section id="contacts" class="section">
-    <div class="container">
-        <h2>КОНТАКТЫ</h2>
-        <address>
-            <a href="mailto:your.email@example.com">alexander.s.sergienko@gmail.com</a>
-            <a href="tel:+79588514488">+7-(958)-851-44-88</a>
-            <a href="https://t.me/SERK4S" target="_blank">TELEGRAM</a>
-            <a href="https://github.com/serk4s" target="_blank">GITHUB</a>
-        </address>
-        <button id="openModal" class="contact-btn">Написать мне</button>
-    </div>
-</section>
+    <div class="portfolio__dots" id="portfolioDots" aria-hidden="false"></div>
+  </section>
 
-<!-- MODAL -->
-<!-- Overlay -->
-<div class="overlay"></div>
+  <!-- CONTACTS -->
+  <section id="contacts" class="contacts">
+    <h2>Контакты</h2>
+    <ul>
+      <li>Email: <a href="mailto:youremail@example.com">youremail@example.com</a></li>
+      <li>Телефон: <a href="tel:+79998887766">+7 (999) 888-77-66</a></li>
+      <li>GitHub: <a href="https://github.com/yourusername" target="_blank" rel="noopener">yourusername</a></li>
+    </ul>
 
-<!-- Модальное окно -->
-<div class="contact-modal">
-    <span class="close">&times;</span>
-    <h3>Форма обратной связи</h3>
-    <form id="contactForm">
-        <label>
-            Имя:<br>
-            <input type="text" name="name" required>
-        </label>
-        <label>
-            Email:<br>
-            <input type="email" name="email" required>
-        </label>
-        <label>
-            Сообщение:<br>
-            <textarea name="message" rows="4" required></textarea>
-        </label>
-        <button type="submit" class="send-btn">Отправить</button>
-    </form>
-    <div class="form-response"></div>
-</div>
+    <button id="openModal" class="button button--primary">Написать мне</button>
+  </section>
+</main>
 
 <!-- FOOTER -->
-<footer>
-    <p>© 2025 Мой сайт</p>
+<footer class="footer" role="contentinfo" style="padding:1.5rem;text-align:center;">
+  © <span id="year"></span> Имя Фамилия — Все права защищены
 </footer>
 
-<!-- BACK TO TOP -->
-<button class="back-to-top">↑</button>
+<!-- Overlay + Modal (в конце body) -->
+<div class="overlay" id="modalOverlay" hidden></div>
 
-<script src="js/script.js"></script>
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <button class="modal__close" id="modalClose" aria-label="Закрыть">✖</button>
+  <h3 id="modalTitle">Форма обратной связи</h3>
+
+  <form id="contactForm" class="modal__form" novalidate>
+    <label>
+      <span class="visually-hidden" style="position:absolute;left:-9999px">Имя</span>
+      <input type="text" name="name" placeholder="Имя" required minlength="2">
+    </label>
+
+    <label>
+      <span class="visually-hidden" style="position:absolute;left:-9999px">Email</span>
+      <input type="email" name="email" placeholder="Email" required>
+    </label>
+
+    <label>
+      <span class="visually-hidden" style="position:absolute;left:-9999px">Сообщение</span>
+      <textarea name="message" placeholder="Сообщение" rows="5" required minlength="10"></textarea>
+    </label>
+
+    <div style="display:flex;gap:.5rem;align-items:center;margin-top:.5rem">
+      <button type="submit" class="button button--primary">Отправить</button>
+      <div id="formStatus" aria-live="polite" style="font-size:.95rem"></div>
+    </div>
+  </form>
+</div>
+
+<!-- Back to top -->
+<button id="backToTop" class="back-to-top" aria-label="Наверх">↑</button>
+
+<!-- SCRIPT (без зависимостей) -->
+<script>
+  (function () {
+    // Helpers
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => Array.from(document.querySelectorAll(selector));
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // NAV Toggle (mobile)
+    const navToggle = $('#navToggle');
+    const primaryNav = $('#primaryNav');
+    navToggle && navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      primaryNav.style.display = expanded ? '' : 'flex';
+    });
+    // Hide nav on resize (> tablet)
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 767) primaryNav.style.display = '';
+    });
+
+    // THEME Toggle & persistence
+    const themeToggle = $('#themeToggle');
+    const body = document.body;
+    const THEME_KEY = 'site-theme';
+
+    function applyInitialTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark') {
+        body.classList.remove('light-theme');
+        body.classList.add('dark-theme');
+        themeToggle.setAttribute('aria-pressed', 'true');
+      } else {
+        body.classList.remove('dark-theme');
+        body.classList.add('light-theme');
+        themeToggle.setAttribute('aria-pressed', 'false');
+      }
+    }
+    applyInitialTheme();
+
+    themeToggle && themeToggle.addEventListener('click', () => {
+      const isDark = body.classList.toggle('dark-theme');
+      body.classList.toggle('light-theme', !isDark);
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    });
+
+    // Smooth scroll for anchor links
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const targetId = a.getAttribute('href').slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        const headerOffset = 72; // adjust if header height differs
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+
+    // Active nav on scroll
+    const sections = $$('main section');
+    const navLinks = $$('.header__nav-link');
+    function onScrollActive() {
+      const scrollPos = window.scrollY + 90;
+      for (const sec of sections) {
+        const top = sec.offsetTop;
+        const bottom = top + sec.offsetHeight;
+        const id = sec.id;
+        if (scrollPos >= top && scrollPos < bottom) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+        }
+      }
+    }
+    window.addEventListener('scroll', onScrollActive);
+    onScrollActive();
+
+    // Back to top button
+    const backToTop = $('#backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) backToTop.style.display = 'block';
+      else backToTop.style.display = 'none';
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Modal: open/close/validation + simulated AJAX
+    const openModalBtn = $('#openModal');
+    const contactModal = $('#contactModal');
+    const overlay = $('#modalOverlay');
+    const closeModalBtn = $('#modalClose');
+    const contactForm = $('#contactForm');
+    const formStatus = $('#formStatus');
+    let lastFocused = null;
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      overlay.hidden = false;
+      contactModal.hidden = false;
+      overlay.style.display = 'block';
+      contactModal.style.display = 'block';
+      // focus first input
+      const firstInput = contactForm.querySelector('input, textarea, button');
+      firstInput && firstInput.focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      overlay.hidden = true;
+      contactModal.hidden = true;
+      overlay.style.display = '';
+      contactModal.style.display = '';
+      document.body.style.overflow = '';
+      formStatus.textContent = '';
+      lastFocused && lastFocused.focus();
+    }
+
+    openModalBtn && openModalBtn.addEventListener('click', openModal);
+    closeModalBtn && closeModalBtn.addEventListener('click', closeModal);
+    overlay && overlay.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Validate & simulate send
+    contactForm && contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.style.color = '';
+      formStatus.textContent = '';
+
+      const name = contactForm.elements['name'].value.trim();
+      const email = contactForm.elements['email'].value.trim();
+      const message = contactForm.elements['message'].value.trim();
+
+      if (name.length < 2) { formStatus.style.color = 'crimson'; formStatus.textContent = 'Введите имя (мин. 2 символа)'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { formStatus.style.color = 'crimson'; formStatus.textContent = 'Введите корректный email'; return; }
+      if (message.length < 10) { formStatus.style.color = 'crimson'; formStatus.textContent = 'Сообщение должно быть не менее 10 символов'; return; }
+
+      formStatus.style.color = '#333';
+      formStatus.textContent = 'Отправка...';
+
+      // Симуляция AJAX через fetch (httpbin.org для теста)
+      fetch('https://httpbin.org/post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message })
+      }).then(resp => {
+        if (!resp.ok) throw new Error('network');
+        return resp.json();
+      }).then(() => {
+        formStatus.style.color = 'green';
+        formStatus.textContent = 'Сообщение успешно отправлено!';
+        contactForm.reset();
+        setTimeout(closeModal, 1200);
+      }).catch(() => {
+        formStatus.style.color = 'crimson';
+        formStatus.textContent = 'Ошибка отправки — попробуйте позже.';
+      });
+    });
+
+    // PORTFOLIO: try to load data/portfolio.json, fallback to existing markup
+    const track = $('#portfolioTrack');
+    const dotsContainer = $('#portfolioDots');
+    let items = []; // will contain nodes
+    let currentIndex = 0;
+    let autoplayTimer = null;
+    const AUTOPLAY_MS = 5000;
+
+    function collectItems() {
+      items = Array.from(track.children).filter(ch => ch.classList.contains('portfolio__item'));
+      // If inline items didn't exist with class, ensure they do by wrapping fallback articles:
+      if (items.length === 0) {
+        items = Array.from(track.querySelectorAll('article')).map(a => {
+          a.classList.add('portfolio__item');
+          return a;
+        });
+      }
+    }
+
+    function renderDots() {
+      dotsContainer.innerHTML = '';
+      items.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'portfolio__dot';
+        dot.setAttribute('aria-label', 'Перейти к слайду ' + (idx + 1));
+        if (idx === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+          goTo(idx);
+          resetAutoplay();
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function updateDots() {
+      const dots = Array.from(dotsContainer.children);
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+    }
+
+    function goTo(index) {
+      if (!items.length) return;
+      currentIndex = (index + items.length) % items.length;
+      track.style.transform = 'translateX(' + (-currentIndex * 100) + '%)';
+      updateDots();
+    }
+
+    function next() { goTo(currentIndex + 1); }
+    function prev() { goTo(currentIndex - 1); }
+
+    // Autoplay controls
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(next, AUTOPLAY_MS);
+    }
+    function stopAutoplay() { if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; } }
+    function resetAutoplay() { startAutoplay(); }
+
+    // Try loading external JSON
+    (function tryLoadJson() {
+      fetch('data/portfolio.json').then(r => {
+        if (!r.ok) throw new Error('no-json');
+        return r.json();
+      }).then(data => {
+        // clear current content
+        track.innerHTML = '';
+        data.forEach(item => {
+          const art = document.createElement('article');
+          art.className = 'portfolio__item';
+          art.innerHTML = `
+              <img src="${item.img || 'images/placeholder.png'}" alt="${item.title || ''}" style="max-width:100%;height:auto;border-radius:6px">
+              <h3>${item.title || ''}</h3>
+              <p>${item.description || ''}</p>
+              <p>${ item.link ? '<a href="'+item.link+'" target="_blank" rel="noopener">Ссылка</a>' : '' }</p>
+            `;
+          track.appendChild(art);
+        });
+        collectItems();
+        renderDots();
+        startAutoplay();
+      }).catch(() => {
+        // fallback to DOM items
+        collectItems();
+        renderDots();
+        startAutoplay();
+      });
+    })();
+
+    // Hook up prev/next buttons
+    $('#portfolioNext') && $('#portfolioNext').addEventListener('click', () => { next(); resetAutoplay(); });
+    $('#portfolioPrev') && $('#portfolioPrev').addEventListener('click', () => { prev(); resetAutoplay(); });
+
+    // Pause autoplay on hover
+    const carousel = document.querySelector('.portfolio__carousel');
+    carousel && carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel && carousel.addEventListener('mouseleave', startAutoplay);
+
+    // Initialize (in case we have static items already)
+    collectItems();
+    renderDots();
+    startAutoplay();
+
+    // Small accessibility tweak: trap focus inside modal while open (basic)
+    document.addEventListener('focus', function(e) {
+      if (!contactModal || contactModal.hidden) return;
+      if (!contactModal.contains(e.target)) {
+        // move focus back to modal
+        const focusable = contactModal.querySelector('input, textarea, button, a');
+        focusable && focusable.focus();
+      }
+    }, true);
+
+    // Ensure initial active nav on load
+    onScrollActive();
+
+  })();
+</script>
 </body>
 </html>
