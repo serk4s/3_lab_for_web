@@ -1,9 +1,10 @@
 {
-  "name": "2_lab_for_web",
+  "name": "3_lab_for_web",
   "version": "1.0.0",
-  "description": "",
+  "description": "Сайт-визитка",
   "main": "js/script.js",
   "scripts": {
+    "sass": "sass --watch scss/main.scss css/styles.css",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "private": true,
