@@ -1,0 +1,237 @@
+/* ======================== */
+/* 1. Общие стили и переменные (Матовый Авангард) */
+/* ======================== */
+:root {
+    /* Цвета: Глубокий, строгий монохром */
+    --color-primary: #0f0f0f;      /* Глубокий, почти черный фон */
+    --color-secondary: #1a1a1a;    /* Фон карточек и хедера */
+    --color-text: #f0f0f0;         /* Почти белый текст */
+    --color-accent: #999999;       /* Сырой, светлый акцент */
+    --color-border: #444444;       /* Строгая, матовая граница */
+    --color-hover-bg: #222222;     /* Фон при наведении */
+
+    /* Типографика: Чертежный/Программистский шрифт */
+    --font-primary: 'Space Mono', 'Roboto Mono', monospace;
+}
+
+body {
+    font-family: var(--font-primary);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--color-text);
+    min-width: 320px;
+    font-size: 1.1rem;
+
+    /* ФОН: ЧЕРТЕЖНАЯ СЕТКА (Светлые линии на темном фоне) */
+    background-color: var(--color-primary);
+    background-image:
+            /* Вертикальные линии */
+            linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                /* Горизонтальные линии */
+            linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px; /* Размер клетки: 20x20 */
+    filter: none;
+}
+
+/* Сброс стандартных стилей */
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.1s linear; /* Резкий переход */
+}
+
+a:hover {
+    color: var(--color-text);
+}
+
+/* Контейнер: Ограничиваем контент */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Применение асимметрии к основному контенту */
+main .container {
+    padding-left: 80px; /* Большой отступ слева */
+    padding-right: 40px; /* Обычный справа */
+}
+
+/* Строгие, тонкие заголовки */
+h1, h2 {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Заголовки секций: "Сломанный" контейнер (кроме секции About и Contacts) */
+h2 {
+    text-align: left;
+    margin-bottom: 70px;
+    color: var(--color-text);
+    padding-top: 20px;
+    font-size: 2.5rem;
+
+    /* Асимметрия: сдвиг влево */
+    margin-left: -40px;
+    padding-left: 40px;
+
+    /* Для позиционирования линии (Brutalism) */
+    position: relative;
+}
+
+/* Линия-разделитель (псевдоэлемент) */
+h2::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 100%;/* ======================== */
+    /* 1. Общие стили и переменные (Матовый Авангард) */
+    /* ======================== */
+    :root {
+        /* Цвета: Глубокий, строгий монохром */
+        --color-primary: #0f0f0f;      /* Глубокий, почти черный фон */
+        --color-secondary: #1a1a1a;    /* Фон карточек и хедера */
+        --color-text: #f0f0f0;         /* Почти белый текст */
+        --color-accent: #999999;       /* Сырой, светлый акцент */
+        --color-border: #444444;       /* Строгая, матовая граница */
+        --color-hover-bg: #222222;     /* Фон при наведении */
+
+        /* Типографика: Чертежный/Программистский шрифт */
+        --font-primary: 'Space Mono', 'Roboto Mono', monospace;
+    }
+
+    body {
+        font-family: var(--font-primary);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        color: var(--color-text);
+        min-width: 320px;
+        font-size: 1.1rem;
+
+        /* ФОН: ЧЕРТЕЖНАЯ СЕТКА (Светлые линии на темном фоне) */
+        background-color: var(--color-primary);
+        background-image:
+                /* Вертикальные линии */
+                linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                    /* Горизонтальные линии */
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 20px 20px; /* Размер клетки: 20x20 */
+        filter: none;
+    }
+
+    /* Сброс стандартных стилей */
+    a {
+        color: var(--color-accent);
+        text-decoration: none;
+        transition: color 0.1s linear; /* Резкий переход */
+    }
+
+    a:hover {
+        color: var(--color-text);
+    }
+
+    /* Контейнер: Ограничиваем контент */
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    /* Применение асимметрии к основному контенту */
+    main .container {
+        padding-left: 80px; /* Большой отступ слева */
+        padding-right: 40px; /* Обычный справа */
+    }
+
+    /* Строгие, тонкие заголовки */
+    h1, h2 {
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    /* Заголовки секций: "Сломанный" контейнер (кроме секции About и Contacts) */
+    h2 {
+        text-align: left;
+        margin-bottom: 70px;
+        color: var(--color-text);
+        padding-top: 20px;
+        font-size: 2.5rem;
+
+        /* Асимметрия: сдвиг влево */
+        margin-left: -40px;
+        padding-left: 40px;
+
+        /* Для позиционирования линии (Brutalism) */
+        position: relative;
+    }
+
+    /* Линия-разделитель (псевдоэлемент) */
+    h2::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 0;
+        width: 100%;
+        border-top: 2px solid var(--color-border);
+        z-index: -1;
+    }
+
+    section {
+        padding: 100px 0;
+        background-color: transparent;
+    }
+}
+/* ======================== */
+/* 6. Contacts & Footer (Асимметрия справа) */
+/* ======================== */
+#contacts address {
+    text-align: right;
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+    max-width: 400px;
+    margin-left: auto;
+}
+
+/* Заголовок Contacts (Brutalism: сдвинут вправо) */
+#contacts h2 {
+    margin-left: auto;
+    margin-right: -40px;
+    padding-right: 40px;
+    padding-left: 0;
+    text-align: right;
+}
+
+/* Линия-разделитель для Contacts */
+#contacts h2::before {
+    left: unset;
+    right: 0;
+}
+
+
+footer {
+    background-color: var(--color-secondary);
+    color: var(--color-accent);
+    text-align: center;
+    padding: 25px 0;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: var(--color-accent);
+    margin-left: 15px;
+}
+footer a:hover {
+    color: var(--color-text);
+}
+
